@@ -1,6 +1,8 @@
 from collections import Counter
+from operator import mul
 
 from more_itertools import unzip
+from toolz import get
 
 
 def total_distance(list1: list[int], list2: list[int]) -> int:
@@ -8,8 +10,8 @@ def total_distance(list1: list[int], list2: list[int]) -> int:
 
 
 def similarity_scores(list1: list[int], list2: list[int]) -> int:
-    list2_counts = Counter(list2)
-    return sum(map(lambda l1: l1 * list2_counts[l1], list1))
+    l1_counts = get(list1, Counter(list2))
+    return sum(map(mul, list1, l1_counts))
 
 
 def main():

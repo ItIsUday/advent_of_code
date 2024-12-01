@@ -9,6 +9,7 @@ packages = [{include = "advent_of_code"}]
 [tool.poetry.dependencies]
 python = "^3.12"
 more-itertools = "^10.5.0"
+toolz = "^1.0.0"
 
 [build-system]
 requires = ["poetry-core"]
